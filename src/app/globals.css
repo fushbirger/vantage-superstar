@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-white text-black antialiased;
+  }
+
+  ::selection {
+    background: #000000;
+    color: #ffffff;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+}
+
+@layer components {
+  .card {
+    @apply border border-line bg-white;
+  }
+
+  .card-flat {
+    @apply border border-line bg-white;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 border border-green-700 bg-green-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 border border-black bg-white px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium text-black transition-colors hover:bg-neutral-100;
+  }
+
+  .btn-amber {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 border border-black bg-black px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 border border-red-600 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50;
+  }
+
+  .field {
+    @apply w-full border border-black/40 bg-white px-4 py-3 text-base text-black placeholder:text-muted/70 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700/20;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold text-black;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 border border-line bg-white px-3 py-1 text-xs font-medium text-black;
+  }
+
+  .chip-active {
+    @apply border-green-700 bg-green-50 text-green-800;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1 border border-line bg-white px-2.5 py-1 text-[11px] font-semibold;
+  }
+
+  .section-title {
+    @apply text-xl font-semibold text-black sm:text-2xl;
+  }
+
+  .stat {
+    @apply border border-line bg-white p-4 sm:p-5;
+  }
+
+  .stat-label {
+    @apply text-[11px] font-medium text-muted;
+  }
+
+  .stat-value {
+    @apply mt-1 text-xl font-semibold tabular-nums text-black sm:text-2xl;
+  }
+
+  .divide-soft {
+    @apply divide-y divide-line;
+  }
+
+  .linkish {
+    @apply font-semibold text-green-700 underline hover:text-green-800;
+  }
+
+  .pb-safe {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sheet-panel {
+    @apply max-h-[92dvh] w-full overflow-y-auto border border-line bg-white p-5 sm:max-w-2xl sm:p-6;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
